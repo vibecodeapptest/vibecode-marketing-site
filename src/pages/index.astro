@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+const appUrl = 'https://vibecode-test-app.vercel.app';
+const features = [
+  ['Secure sign-up & login', 'Supabase Auth handles registration, login and sessions — never roll your own login system.'],
+  ['Protected dashboard', 'Middleware and server-side checks keep the dashboard private to signed-in users.'],
+  ['Your data, only yours', 'Postgres Row Level Security means each user can only see and edit their own profile and tasks.'],
+  ['Bot protection', 'Cloudflare Turnstile guards the sign-up and login forms, verified server-side.'],
+  ['Auto-deploy', 'Push to GitHub and Vercel deploys automatically — the exact workflow from the video.'],
+  ['Separate marketing site', 'This Astro site deploys independently on Cloudflare Pages, so marketing and app never break each other.'],
+];
+---
+<Base>
+  <div class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Next.js · Supabase · GitHub · Vercel · Cloudflare</p>
+      <h1>Build SaaS the video way</h1>
+      <p>A small working test app following “How I Build Web Apps and SaaS With AI”: sign up, log in, and use a protected dashboard where your data is yours alone.</p>
+      <p><a class="btn" href={`${appUrl}/signup`}>Create free account</a> <a class="btn-ghost" href={`${appUrl}/login`}>Log in</a></p>
+    </section>
+
+    <section id="features">
+      <h2>Features</h2>
+      <div class="grid">
+        {features.map(([title, text]) => (
+          <article class="card"><h3>{title}</h3><p>{text}</p></article>
+        ))}
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2>Pricing</h2>
+      <p class="muted" style="text-align:center">Placeholder pricing for this test project. No payments are taken and there are no checkout links.</p>
+      <div class="grid">
+        <article class="card"><h3>Free (test)</h3><p class="price">$0</p><p>Sign-up, login, protected dashboard, profile and personal tasks.</p><p><a class="btn" href={`${appUrl}/signup`}>Start free</a></p></article>
+        <article class="card"><h3>Pro (coming later)</h3><p class="price">TBD</p><p>Placeholder for a future paid plan. Billing is not set up in this test build.</p><p><a class="btn-ghost" href={`${appUrl}/signup`}>Join free instead</a></p></article>
+        <article class="card"><h3>Team (coming later)</h3><p class="price">TBD</p><p>Placeholder for a future team plan. No payment details are collected.</p><p><a class="btn-ghost" href={`${appUrl}/login`}>Log in</a></p></article>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>Try the live app</h2>
+      <p>Create a free test account and see the protected dashboard for yourself.</p>
+      <p><a class="btn" href={`${appUrl}/signup`}>Create free account</a></p>
+    </section>
+  </div>
+</Base>
