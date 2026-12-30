@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers static assets: serve the Astro build output
+  // in ./dist directly. No Worker script ("main") — this is a
+  // static-only site, so do not add a main entry point.
+  "name": "vibecode-marketing-site",
+  "compatibility_date": "2025-01-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist"
+  }
+}
