@@ -1,0 +1,29 @@
+---
+import '../styles/global.css';
+const { title = 'VibeCode Test App', description = 'A small test SaaS built with Next.js, Supabase, GitHub, Vercel and Cloudflare.' } = Astro.props;
+const appUrl = 'https://vibecode-test-app.vercel.app';
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header><div class="wrap"><nav>
+      <a class="logo" href="/">VibeCode Test App</a>
+      <div class="links">
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href={`${appUrl}/login`}>Log in</a>
+        <a class="btn" href={`${appUrl}/signup`}>Create free account</a>
+      </div>
+    </nav></div></header>
+    <main><slot /></main>
+    <footer><div class="wrap">
+      <span>© {new Date().getFullYear()} VibeCode Test App — a test project.</span>
+      <span><a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a></span>
+    </div></footer>
+  </body>
+</html>
